@@ -1,58 +1,29 @@
+import { projects } from "@/lib/projects";
+import Link from "next/link";
 
-import type { Metadata } from "next";
-
-export const metadata: Metadata = {
-  title: "Projects | John Patrick",
+export const metadata = {
+  title: "Projects | John Patrick Gallego's Site",
 };
-
-const projects = [
-  {
-    id: 1,
-    name: "AquaRoute",
-    description:
-      "A water container delivery and refill management system.",
-  },
-  {
-    id: 2,
-    name: "StyleHub",
-    description:
-      "An online clothing store for browsing and purchasing products.",
-  },
-  {
-    id: 3,
-    name: "JobTrack",
-    description:
-      "An application for tracking job applications and interviews.",
-  },
-];
 
 export default function ProjectsPage() {
   return (
-    <main className="mx-auto max-w-5xl px-6 py-12">
-      <h1 className="mb-4 text-3xl font-bold">
-        My Projects
-      </h1>
+    <main className="p-8">
+      <h1 className="text-2xl font-bold">My Projects</h1>
+      <p className="mt-2">Here are some of the projects I have created or worked on during my IT studies.</p>
 
-      <p className="mb-8 text-gray-600">
-        Here are some of my programming projects.
-      </p>
-
-      <div className="grid gap-6 md:grid-cols-3">
+      <ul className="mt-4 space-y-3">
         {projects.map((project) => (
-          <div
-            key={project.id}
-            className="rounded-xl bg-white p-6 shadow-md transition hover:shadow-lg"
-          >
-            <h2 className="mb-3 text-xl font-bold">
+          <li key={project.slug}>
+            <Link
+              href={`/projects/${project.slug}`}
+              className="font-medium text-blue-700 underline hover:text-blue-900"
+            >
               {project.name}
-            </h2>
-
-            <p className="text-gray-600">
-              {project.description}
-            </p>
-          </div>
+            </Link>
+            <p className="mt-1 text-sm">{project.description}</p>
+          </li>
         ))}
-      </div>
+      </ul>
     </main>
   );
 }

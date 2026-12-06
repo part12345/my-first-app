@@ -1,23 +1,13 @@
-import Link from "next/link";
-
-export default function Home() {
+export default function AboutPage() {
   return (
     <main className="p-8">
-      <h1 className="mb-4 text-3xl font-bold">
-        Welcome to My Personal Site
-      </h1>
-
-      <p className="mb-6">
-        Hello! I am a student learning web development using Next.js.
-        This website introduces me and showcases my projects.
+      <h1 className="text-2xl font-bold">About Me</h1>
+      <p className="mt-2">
+        My name is John Patrick Gallego, and I am an IT student interested in
+        programming, web development, and information technology. I enjoy
+        learning new skills and creating projects that can help solve everyday
+        problems.
       </p>
-
-      <Link
-        href="/projects"
-        className="text-blue-600 underline"
-      >
-        View My Projects
-      </Link>
     </main>
   );
 }
