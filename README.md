@@ -55,3 +55,20 @@ John Patrick Gallego
 - Job Application Tracker
 - Personal Task Tracker
 - Arduino Smoke and Temperature Detector
+
+
+## Lab 3: Searchable Projects Page
+
+### 1. Which of your files are Client Components, and why?
+`app/projects/project-search.tsx` is a Client Component because it uses `useState` and `onChange` to filter the projects while I type. `app/projects/[slug]/favorite-button.tsx` is also a Client Component because it uses `useState` and a click event to change the button text. `app/projects/error.tsx` is a Client Component because the error screen has an interactive Try again button.
+
+### 2. Why is your `/projects` page not a Client Component?
+The `/projects` page only reads the project data and passes it to the search component. It does not need state or browser events, so it can remain a Server Component.
+
+### 3. How does the list get from the server page to the search box?
+The server page imports the `projects` array from `lib/projects.ts` and passes it to `ProjectSearch` using the `projects` prop. The search component receives this plain project data and filters it in the browser as I type.
+
+### Lab 3 Screenshots
+Add these two screenshots to the `screenshots` folder before submitting:
+1. `projects-search.png` — show the Projects page with text entered in the search box and the browser address bar visible.
+2. `project-favorite.png` — show a project page with the Favorite button visible and the browser address bar visible.
